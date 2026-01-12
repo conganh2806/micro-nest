@@ -1,0 +1,83 @@
+<button (click)="toggleDropdown()" class="position-relative bg-transparent border-0 p-2 mx-1"
+    style="cursor: pointer; color: inherit;">
+    <!-- Bell Icon -->
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9">
+        </path>
+    </svg>
+
+    <!-- Badge -->
+    <span *ngIf="unreadCount > 0"
+        class="position-absolute top-0 end-0 d-inline-flex align-items-center justify-content-center px-2 py-1 bg-danger text-white rounded-circle"
+        style="font-size: 0.65rem; font-weight: bold; transform: translate(50%, -50%); min-width: 1.25rem; height: 1.25rem;">
+        {{ unreadCount > 99 ? '99+' : unreadCount }}
+    </span>
+</button>
+
+<!-- Dropdown -->
+<div *ngIf="isOpen" class="position-absolute bg-white rounded shadow-lg border"
+    style="right: 0; z-index: 1050; margin-top: 0.5rem; width: 20rem;">
+    <!-- Header -->
+    <div class="flex items-center justify-between px-4 py-3 border-b border-gray-200">
+        <h3 class="text-lg font-semibold text-gray-800">Notifications</h3>
+        <button *ngIf="notifications.length > 0" (click)="markAllAsRead()"
+            class="text-sm text-blue-600 hover:text-blue-800">
+            Mark all as read
+        </button>
+    </div>
+
+    <!-- Notifications List -->
+    <div class="overflow-y-auto" style="max-height: 24rem;">
+        <div *ngFor="let notification of notifications" (click)="markAsRead(notification.id)"
+            class="px-3 py-2 border-b border-gray-100 hover:bg-gray-50 cursor-pointer transition-colors"
+            [class.bg-blue-50]="!notification.read">
+            <div class="d-flex justify-content-between align-items-start">
+                <!-- Icon -->
+                <div class="flex-shrink-0 me-2"
+                    style="width: 1rem; height: 1rem; display: flex; align-items: center; justify-content: center; border-radius: 50%;"
+                    [ngClass]="{
+                            'bg-blue-100 text-blue-600': notification.type === 'info',
+                            'bg-green-100 text-green-600': notification.type === 'success',
+                            'bg-yellow-100 text-yellow-600': notification.type === 'warning',
+                            'bg-red-100 text-red-600': notification.type === 'error'
+                        }">
+                    <svg style="width: 0.6rem; height: 0.6rem;" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                            d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                            clip-rule="evenodd"></path>
+                    </svg>
+                </div>
+
+                <div class="flex-grow-1" style="overflow: hidden; min-width: 0;">
+                    <p class="text-xs font-medium text-gray-900 mb-0"
+                        style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                        {{ notification.title }}
+                    </p>
+                    <p class="text-xs text-gray-600 mb-0"
+                        style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; margin-top: 0.125rem;">
+                        {{ notification.message }}
+                    </p>
+                    <p class="text-xs text-gray-400 mb-0" style="font-size: 0.65rem; margin-top: 0.125rem;">
+                        {{ formatTimestamp(notification.timestamp) }}
+                    </p>
+                </div>
+
+                <div *ngIf="!notification.read" class="flex-shrink-0 w-2 h-2 bg-blue-600 rounded-full"></div>
+            </div>
+        </div>
+
+        <div *ngIf="notifications.length === 0" class="px-4 py-8 text-center text-gray-500">
+            <svg class="mx-auto w-12 h-12 text-gray-300 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9">
+                </path>
+            </svg>
+            <p>No notifications</p>
+        </div>
+    </div>
+</div>
+
+<!-- Backdrop -->
+<div *ngIf="isOpen" (click)="closeDropdown()" class="position-fixed top-0 start-0 w-100 h-100" style="z-index: 1040;">
+</div>

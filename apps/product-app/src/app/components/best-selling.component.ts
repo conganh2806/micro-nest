@@ -5,7 +5,7 @@ import { ProductCardComponent } from './product-card.component';
 
 @Component({
     selector: 'mfe-product-best-selling-section',
-    imports: [ CommonModule, MfeButtonComponent, ProductCardComponent ],
+    imports: [CommonModule, MfeButtonComponent, ProductCardComponent],
     standalone: true,
     templateUrl: './best-selling.component.html'
 })
@@ -86,6 +86,17 @@ export class BestSellingComponent {
     onAddToCart(product: any) {
         window.dispatchEvent(
             new CustomEvent('cart:add', { detail: product })
+        );
+
+        // Dispatch notification event
+        window.dispatchEvent(
+            new CustomEvent('notification:add', {
+                detail: {
+                    title: 'Product Added to Cart',
+                    message: `${product.name} has been added to your cart`,
+                    type: 'success'
+                }
+            })
         );
     }
 }

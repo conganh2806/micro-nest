@@ -1,0 +1,9 @@
+{
+    "name": "notificationApp-e2e",
+    "$schema": "../../node_modules/nx/schemas/project-schema.json",
+    "projectType": "application",
+    "sourceRoot": "apps/notification-app-e2e/src",
+    "implicitDependencies": ["notificationApp"],
+    "// targets": "to see all targets run: nx show project notificationApp-e2e --web",
+    "targets": {}
+}
