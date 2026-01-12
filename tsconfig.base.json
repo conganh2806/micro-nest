@@ -10,7 +10,10 @@
         "importHelpers": true,
         "target": "es2015",
         "module": "esnext",
-        "lib": ["es2020", "dom"],
+        "lib": [
+            "es2020",
+            "dom"
+        ],
         "skipLibCheck": true,
         "skipDefaultLibCheck": true,
         "baseUrl": ".",
@@ -21,20 +24,37 @@
             "cart/CartButton": [
                 "apps/cart/src/app/components/cart-button.component.tsx"
             ],
-            "cart/Module": ["apps/cart/src/remote-entry.ts"],
-            "hub": ["libs/shared/hub/src/index.ts"],
+            "cart/Module": [
+                "apps/cart/src/remote-entry.ts"
+            ],
+            "hub": [
+                "libs/shared/hub/src/index.ts"
+            ],
+            "notificationApp/Routes": [
+                "apps/notification-app/src/app/remote-entry/entry.routes.ts"
+            ],
+            "notificationApp/NotificationBell": [
+                "apps/notification-app/src/app/components/notification-bell.component.ts"
+            ],
             "product-app/BestSellingFragment": [
                 "apps/product-app/src/app/components/best-selling.component.ts"
             ],
             "product-app/Routes": [
                 "apps/product-app/src/app/remote-entry/entry.routes.ts"
             ],
-            "shared-ui": ["libs/shared/ui/src/index.ts"],
+            "shared-ui": [
+                "libs/shared/ui/src/index.ts"
+            ],
             "shared/SharedButtonComponent": [
                 "apps/shared/src/app/components/button.component.ts"
             ],
-            "styles": ["libs/shared/styles/src/index.ts"]
+            "styles": [
+                "libs/shared/styles/src/index.ts"
+            ]
         }
     },
-    "exclude": ["node_modules", "tmp"]
+    "exclude": [
+        "node_modules",
+        "tmp"
+    ]
 }
